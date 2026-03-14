@@ -7,6 +7,19 @@ const dateEl = document.getElementById('today-date');
 
 let todos = JSON.parse(localStorage.getItem('todos') || '[]');
 
+// 다크모드
+const themeToggle = document.getElementById('theme-toggle');
+const savedTheme = localStorage.getItem('theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+});
+
 // 오늘 날짜 표시
 const today = new Date();
 dateEl.textContent = today.toLocaleDateString('ko-KR', {
